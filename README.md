@@ -5,7 +5,7 @@ A lightweight epub catalog with OPDS support and fanfiction download via Fichub
 ## Architecture
 
 - Astro frontend / BFF
-  - Styling TBD
+  - Styling: Tailwind 4 + daisyUI
   - Minimal client islands - try to stick to native Astro or JS wherever possible
     - React is allowed if absolutely necessary
 - Hono backend

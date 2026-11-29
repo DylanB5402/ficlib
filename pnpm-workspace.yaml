@@ -1,6 +1,7 @@
 packages:
-  - apps/*
-  - packages/*
+  - web
+  - api
+  - worker
 
 allowBuilds:
   esbuild: true
