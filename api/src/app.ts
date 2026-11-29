@@ -1,8 +1,7 @@
-import { Hono } from 'hono';
-import { health } from './routes/health';
+import healthzGet from './api/healthz/get';
+import { factory } from './factory';
 
-const app = new Hono()
-  .route('/', health);
+const app = factory.createApp().get('/healthz', ...healthzGet);
 
 export default app;
 export type AppType = typeof app;
