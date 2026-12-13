@@ -5,7 +5,7 @@ export default defineConfig({
   out: './migrations',
   dialect: 'turso',
   dbCredentials: {
-    url: process.env.TURSO_DATABASE_URL ?? 'file:local.db',
+    url: process.env.TURSO_DATABASE_URL!,
     ...(process.env.TURSO_AUTH_TOKEN ? { authToken: process.env.TURSO_AUTH_TOKEN } : {}),
   },
 });
