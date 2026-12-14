@@ -11,19 +11,23 @@
     "build": "cd .. && dotenv -e .env -- astro build --root web",
     "preview": "cd .. && dotenv -e .env -- astro preview --root web",
     "astro": "astro",
-    "typecheck": "astro check"
+    "typecheck": "astro check",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "dependencies": {
     "@fic/db": "workspace:*",
     "@astrojs/node": "^11.1.14",
     "@node-rs/argon2": "^2.0.2",
-    "astro": "^7.4.13"
+    "astro": "^7.4.13",
+    "hono": "^4.13.23"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/vite": "^4.1.17",
     "dotenv-cli": "^11.1.0",
     "daisyui": "^5.5.5",
-    "tailwindcss": "^4.1.17"
+    "tailwindcss": "^4.1.17",
+    "vitest": "^5.1.2"
   }
 }
