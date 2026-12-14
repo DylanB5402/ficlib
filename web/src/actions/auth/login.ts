@@ -2,7 +2,6 @@ import { ActionError, defineAction } from 'astro:actions';
 import type { ActionAPIContext } from 'astro:actions';
 import { z } from 'astro/zod';
 import { verifyCredentials } from '../../lib/server/auth';
-import { db } from '../../lib/server/db';
 
 const loginInput = z.object({
   username: z.string().min(1),
@@ -10,7 +9,7 @@ const loginInput = z.object({
 });
 
 export async function loginHandler({ username, password }: z.infer<typeof loginInput>, context: ActionAPIContext) {
-    const user = await verifyCredentials(db, username, password);
+    const user = await verifyCredentials(context.locals.db, username, password);
 
     if (!user) {
       throw new ActionError({
