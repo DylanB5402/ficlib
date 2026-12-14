@@ -4,16 +4,12 @@ A lightweight epub catalog with OPDS support and fanfiction download via Fichub
 
 ## Architecture
 
-- Astro frontend / BFF
+- Astro web app
   - Styling: Tailwind 4 + daisyUI
   - Minimal client islands - try to stick to native Astro or JS wherever possible
     - React is allowed if absolutely necessary
-- Hono backend
-  - Handles auth, OPDS, API
-  - Database and object storage
-  - Auth
-    - Single User / API Key auth
-    - Used for frontend, API, OPDS
+  - Hono routes for OPDS and health checks
+  - Shared database and object storage access
 - Worker Process
   - Polls database for new download jobs and stores downloaded Epub in S3
 

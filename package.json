@@ -12,7 +12,7 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "pnpm --filter @fic/db build && pnpm --parallel --filter @fic/db --filter @fic/web --filter @fic/api run dev",
+    "dev": "pnpm --filter @fic/db build && pnpm --parallel --filter @fic/db --filter @fic/web run dev",
     "test": "pnpm -r --if-present test",
     "generate": "pnpm --filter @fic/db db:generate",
     "migrate": "pnpm --filter @fic/db db:migrate",
