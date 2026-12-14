@@ -1,5 +1,8 @@
 import { astro } from 'astro/hono';
-import app from './hono/app';
+import { createApp } from './hono/app';
+import { db } from './lib/server/db';
+
+const app = createApp(db);
 
 app.use(astro());
 

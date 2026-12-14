@@ -1,7 +1,10 @@
 import { createFactory } from 'hono/factory';
+import type { Database } from '@fic/db';
 
 export type Env = {
-  // Bindings and variables can be added here as needed.
+  Variables: {
+    db: Database;
+  };
 };
 
 export const factory = createFactory<Env>();
