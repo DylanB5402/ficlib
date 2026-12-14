@@ -8,6 +8,13 @@
       "when": 1797204288457,
       "tag": "0000_reflective_inhumans",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797206117566,
+      "tag": "0001_flippant_ender_wiggin",
+      "breakpoints": true
     }
   ]
 }

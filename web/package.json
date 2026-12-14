@@ -7,9 +7,9 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
+    "dev": "cd .. && dotenv -e .env -- astro dev --root web",
+    "build": "cd .. && dotenv -e .env -- astro build --root web",
+    "preview": "cd .. && dotenv -e .env -- astro preview --root web",
     "astro": "astro",
     "typecheck": "astro check"
   },
@@ -22,6 +22,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@tailwindcss/vite": "^4.1.17",
+    "dotenv-cli": "^11.1.0",
     "daisyui": "^5.5.5",
     "tailwindcss": "^4.1.17"
   }

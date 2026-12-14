@@ -1,5 +1,10 @@
 ---
 import '../styles/global.css';
+import { actions } from 'astro:actions';
+
+const result = Astro.getActionResult(actions.auth.login);
+if (result && !result.error) return Astro.redirect('/library');
+if (typeof await Astro.session?.get('userId') === 'number') return Astro.redirect('/library');
 ---
 
 <html lang="en">
@@ -12,8 +17,27 @@ import '../styles/global.css';
 		<title>ficlib</title>
 	</head>
 	<body>
-		<main class="min-h-screen p-8">
-			<h1 class="text-3xl font-bold">ficlib</h1>
+		<main class="min-h-screen bg-base-200 px-6 py-16 flex items-center justify-center">
+			<section class="card w-full max-w-sm bg-base-100 shadow-xl">
+				<div class="card-body gap-5">
+					<div>
+						<h1 class="text-3xl font-bold">ficlib</h1>
+						<p class="mt-2 text-base-content/70">Sign in to your library.</p>
+					</div>
+					{result?.error && <p role="alert" class="alert alert-error">Unable to sign in. Check your credentials and try again.</p>}
+					<form method="POST" action={actions.auth.login} class="flex flex-col gap-4">
+						<label class="form-control flex flex-col gap-1">
+							<span class="font-medium">Username</span>
+							<input class="input input-bordered w-full" type="text" name="username" autocomplete="username" required />
+						</label>
+						<label class="form-control flex flex-col gap-1">
+							<span class="font-medium">Password</span>
+							<input class="input input-bordered w-full" type="password" name="password" autocomplete="current-password" required />
+						</label>
+						<button class="btn btn-primary mt-2" type="submit">Sign in</button>
+					</form>
+				</div>
+			</section>
 		</main>
 	</body>
 </html>

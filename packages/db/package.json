@@ -10,18 +10,18 @@
     }
   },
   "scripts": {
-    "build": "tsc -p tsconfig.json",
-    "dev": "tsc -p tsconfig.json --watch",
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "db:generate": "dotenv -e ../../.env -- drizzle-kit generate",
-    "db:migrate": "dotenv -e ../../.env -- drizzle-kit migrate"
+    "db:generate": "cd ../.. && dotenv -e .env -- drizzle-kit generate --config packages/db/drizzle.config.ts",
+    "db:migrate": "cd ../.. && dotenv -e .env -- drizzle-kit migrate --config packages/db/drizzle.config.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.15.15",
     "drizzle-orm": "^0.44.7"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "dotenv-cli": "^11.1.0",
     "drizzle-kit": "^0.31.11"
   }

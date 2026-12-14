@@ -1,8 +1,9 @@
 import { defineConfig } from 'drizzle-kit';
+import process from 'node:process';
 
 export default defineConfig({
-  schema: './src/schema.ts',
-  out: './migrations',
+  schema: './packages/db/src/schema.ts',
+  out: './packages/db/migrations',
   dialect: 'turso',
   dbCredentials: {
     url: process.env.TURSO_DATABASE_URL!,

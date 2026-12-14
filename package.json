@@ -15,7 +15,8 @@
     "dev": "pnpm --filter @fic/db build && pnpm --parallel --filter @fic/db --filter @fic/web --filter @fic/api run dev",
     "test": "pnpm -r --if-present test",
     "generate": "pnpm --filter @fic/db db:generate",
-    "migrate": "pnpm --filter @fic/db db:migrate"
+    "migrate": "pnpm --filter @fic/db db:migrate",
+    "create-user": "pnpm --filter @fic/db build && pnpm --filter @fic/tools create-user"
   },
   "devDependencies": {
     "typescript": "^6.0.3"
