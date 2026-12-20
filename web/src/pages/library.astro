@@ -1,9 +1,6 @@
 ---
 import '../styles/global.css';
-import { actions } from 'astro:actions';
-
-const result = Astro.getActionResult(actions.auth.logout);
-if (result && !result.error) return Astro.redirect('/');
+import Navigation from '../components/Navigation.astro';
 ---
 
 <html lang="en">
@@ -13,17 +10,9 @@ if (result && !result.error) return Astro.redirect('/');
     <title>Library | ficlib</title>
   </head>
   <body class="min-h-screen bg-base-200">
-    <header class="border-b border-base-300 bg-base-100">
-      <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5">
-        <span class="text-xl font-bold">ficlib</span>
-        <form method="POST" action={actions.auth.logout}>
-          <button type="submit" class="btn btn-ghost">Sign out</button>
-        </form>
-      </div>
-    </header>
+    <Navigation />
     <main class="mx-auto max-w-5xl px-6 py-12">
       <h1 class="text-3xl font-bold">Your library</h1>
-      {result?.error && <p role="alert" class="alert alert-error mt-4">Unable to sign out. Please try again.</p>}
       <p class="mt-4 text-base-content/70">Your books will appear here.</p>
     </main>
   </body>

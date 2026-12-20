@@ -1,0 +1,19 @@
+---
+import { actions } from 'astro:actions';
+
+const result = Astro.getActionResult(actions.auth.logout);
+---
+
+<header class="border-b border-base-300 bg-base-100">
+  <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5" aria-label="Main navigation">
+    <span class="text-xl font-bold">ficlib</span>
+    <form method="POST" action={actions.auth.logout}>
+      <button type="submit" class="btn btn-ghost">Sign out</button>
+    </form>
+  </nav>
+  {result?.error && (
+    <div class="mx-auto max-w-5xl px-6 pb-4">
+      <p role="alert" class="alert alert-error">Unable to sign out. Please try again.</p>
+    </div>
+  )}
+</header>
