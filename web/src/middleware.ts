@@ -1,9 +1,11 @@
 import { defineMiddleware } from 'astro:middleware';
 import { getActionContext } from 'astro:actions';
 import { db } from './lib/server/db';
+import { storage } from './lib/server/storage';
 
 export const onRequest = defineMiddleware(async (context, next) => {
   context.locals.db = db;
+  context.locals.storage = storage;
 
   const { action, setActionResult, serializeActionResult } = getActionContext(context);
   if (action?.calledFrom === 'form' && action.name === 'auth.logout') {

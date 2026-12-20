@@ -4,13 +4,20 @@ import {
   PutObjectCommand,
   S3Client,
 } from '@aws-sdk/client-s3';
+import type { GetObjectCommandOutput } from '@aws-sdk/client-s3';
+
+export interface Storage {
+  upload(key: string, contents: Uint8Array, contentType: string): Promise<void>;
+  get(key: string): Promise<GetObjectCommandOutput>;
+  delete(key: string): Promise<void>;
+}
 
 export function createStorage(options: {
   endpoint: string;
   bucket: string;
   accessKeyId: string;
   secretAccessKey: string;
-}) {
+}): Storage {
   const client = new S3Client({
     endpoint: options.endpoint,
     region: 'auto',
