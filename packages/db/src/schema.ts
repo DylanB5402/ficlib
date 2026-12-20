@@ -6,3 +6,12 @@ export const users = sqliteTable('users', {
   passwordHash: text('password_hash').notNull(),
 });
 
+export const books = sqliteTable('books', {
+  id: integer('id').primaryKey(),
+  title: text('title').notNull(),
+  authors: text('authors', { mode: 'json' }).$type<string[]>().notNull(),
+  description: text('description'),
+  language: text('language'),
+  storageKey: text('storage_key').notNull().unique(),
+});
+
