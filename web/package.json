@@ -17,10 +17,12 @@
   },
   "dependencies": {
     "@fic/db": "workspace:*",
+    "@likecoin/epub-ts": "^0.7.2",
     "@astrojs/node": "^11.1.14",
     "@node-rs/argon2": "^2.0.2",
     "astro": "^7.4.13",
-    "hono": "^4.13.23"
+    "hono": "^4.13.23",
+    "linkedom": "^0.18.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
