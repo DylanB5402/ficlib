@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
+import { actions } from 'astro:actions';
+
+const result = Astro.getActionResult(actions.books.upload);
+if (result && !result.error) return Astro.redirect('/library', 303);
 ---
 
 <html lang="en">
@@ -14,13 +18,13 @@ import Navigation from '../components/Navigation.astro';
     <main class="mx-auto max-w-5xl px-6 py-12">
       <h1 class="text-3xl font-bold">Upload a book</h1>
       <p class="mt-4 text-base-content/70">Choose an EPUB file to add to your library.</p>
-      <form class="mt-8 flex max-w-lg flex-col gap-4" enctype="multipart/form-data">
+      {result?.error && <p role="alert" class="alert alert-error mt-6">{result.error.message}</p>}
+      <form method="POST" action={actions.books.upload} class="mt-8 flex max-w-lg flex-col gap-4" enctype="multipart/form-data">
         <label class="form-control flex flex-col gap-2">
           <span class="font-medium">EPUB file</span>
           <input class="file-input file-input-bordered w-full" type="file" name="epub" accept=".epub,application/epub+zip" required />
         </label>
-        <button class="btn btn-primary self-start" type="submit" disabled>Upload book</button>
-        <p class="text-sm text-base-content/70">Book uploads are not available yet.</p>
+        <button class="btn btn-primary self-start" type="submit">Upload book</button>
       </form>
     </main>
   </body>

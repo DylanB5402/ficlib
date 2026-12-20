@@ -6,7 +6,7 @@ const result = Astro.getActionResult(actions.auth.logout);
 
 <header class="border-b border-base-300 bg-base-100">
   <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-5" aria-label="Main navigation">
-    <span class="text-xl font-bold">ficlib</span>
+    <a href="/library" class="text-xl font-bold">ficlib</a>
     <div class="flex items-center gap-2">
       <a href="/upload" class="btn btn-ghost">Upload</a>
       <form method="POST" action={actions.auth.logout}>
