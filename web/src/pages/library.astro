@@ -1,6 +1,17 @@
 ---
 import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
+import BookList from '../components/BookList.astro';
+import { listBooks } from '@fic/db';
+
+const pageSize = 25;
+const pageParam = Astro.url.searchParams.get('page');
+const parsedPage = pageParam && /^\d+$/.test(pageParam) ? Number(pageParam) : 1;
+const page = Number.isSafeInteger(parsedPage) && parsedPage > 0 && parsedPage <= 1000000 ? parsedPage : 1;
+const { books, hasNextPage } = await listBooks(Astro.locals.db, {
+  limit: pageSize,
+  offset: (page - 1) * pageSize,
+});
 ---
 
 <html lang="en">
@@ -13,7 +24,7 @@ import Navigation from '../components/Navigation.astro';
     <Navigation />
     <main class="mx-auto max-w-5xl px-6 py-12">
       <h1 class="text-3xl font-bold">Your library</h1>
-      <p class="mt-4 text-base-content/70">Your books will appear here.</p>
+      <BookList {books} {page} {hasNextPage} />
     </main>
   </body>
 </html>
