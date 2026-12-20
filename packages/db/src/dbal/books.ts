@@ -8,5 +8,5 @@ export async function createBook(db: Database, book: {
   language?: string | null;
   storageKey: string;
 }) {
-  await db.insert(books).values(book);
+  await db.insert(books).values({ ...book, uploadedAt: new Date() });
 }

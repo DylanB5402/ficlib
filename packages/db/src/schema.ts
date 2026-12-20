@@ -1,4 +1,5 @@
 import { integer, sqliteTable, text } from 'drizzle-orm/sqlite-core';
+import { sql } from 'drizzle-orm';
 
 export const users = sqliteTable('users', {
   id: integer('id').primaryKey(),
@@ -13,5 +14,6 @@ export const books = sqliteTable('books', {
   description: text('description'),
   language: text('language'),
   storageKey: text('storage_key').notNull().unique(),
+  uploadedAt: integer('uploaded_at', { mode: 'timestamp' }).notNull().default(sql`1797806431`),
 });
 

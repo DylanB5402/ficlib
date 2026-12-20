@@ -1,0 +1,1 @@
+ALTER TABLE `books` ADD `uploaded_at` integer DEFAULT 1797806431 NOT NULL;
