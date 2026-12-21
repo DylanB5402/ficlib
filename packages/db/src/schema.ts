@@ -17,3 +17,16 @@ export const books = sqliteTable('books', {
   uploadedAt: integer('uploaded_at', { mode: 'timestamp' }).notNull().default(sql`1797806431`),
 });
 
+export const jobs = sqliteTable('jobs', {
+  id: integer('id').primaryKey(),
+  sourceUrl: text('source_url').notNull(),
+  status: text('status', { enum: ['pending', 'processing', 'completed', 'failed'] }).notNull().default('pending'),
+  attempts: integer('attempts').notNull().default(0),
+  claimToken: text('claim_token'),
+  leaseExpiresAt: integer('lease_expires_at', { mode: 'timestamp' }),
+  error: text('error'),
+  bookId: integer('book_id').references(() => books.id, { onDelete: 'set null' }),
+  createdAt: integer('created_at', { mode: 'timestamp' }).notNull().default(sql`(unixepoch())`),
+  updatedAt: integer('updated_at', { mode: 'timestamp' }).notNull().default(sql`(unixepoch())`),
+});
+
