@@ -1,4 +1,4 @@
-import { createBookIfMissing, getBookByStorageKey } from '@fic/db';
+import { createBookIfMissing, getBookByFicRequestId } from '@fic/db';
 import type { Database } from '@fic/db';
 import type { Storage } from '@fic/storage';
 import type { FicDownloadJob } from '@fic/queue';
@@ -10,16 +10,18 @@ export async function processFicDownload(data: FicDownloadJob, db: Database, sto
     throw new Error('A fic URL and UUID request ID are required');
   }
 
-  const storageKey = `books/fichub/${data.requestId.toLowerCase()}.epub`;
-  const existing = await getBookByStorageKey(db, storageKey);
+  const existing = await getBookByFicRequestId(db, data.requestId);
   if (existing) {
     return { bookId: existing.id };
   }
 
   const fic = await downloadFic(data.sourceUrl);
+  const title = fic.title?.trim() || 'Untitled';
+  const filename = (title.replace(/[^a-zA-Z0-9 -]/g, '').trim().slice(0, 100) || 'book') + '.epub';
+  const storageKey = `books/fichub/${data.requestId.toLowerCase()}/${filename}`;
   await storage.upload(storageKey, fic.epub, 'application/epub+zip');
   const book = await createBookIfMissing(db, {
-    title: fic.title?.trim() || 'Untitled',
+    title,
     authors: fic.author?.trim() ? [fic.author.trim()] : [],
     description: fic.description,
     storageKey,

@@ -12,7 +12,7 @@ export function createFicDownloadQueue(url: string): Queue<FicDownloadJob> {
     enableOfflineQueue: false,
   });
   connection.on('error', (error) => console.error('Valkey connection error:', error));
-  const queue = new Queue<FicDownloadJob>(FIC_DOWNLOAD_QUEUE, { connection, skipWaitingForReady: true });
+  const queue = new Queue<FicDownloadJob>(FIC_DOWNLOAD_QUEUE, { connection });
   queue.on('error', (error) => console.error('Fic download queue error:', error));
   return queue;
 }

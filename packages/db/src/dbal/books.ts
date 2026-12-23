@@ -1,5 +1,5 @@
 import type { Database } from '../client.js';
-import { desc, eq } from 'drizzle-orm';
+import { desc, eq, like, or } from 'drizzle-orm';
 import { books } from '../schema.js';
 
 export async function createBook(db: Database, book: {
@@ -14,6 +14,14 @@ export async function createBook(db: Database, book: {
 
 export async function getBookByStorageKey(db: Database, storageKey: string) {
   const [book] = await db.select().from(books).where(eq(books.storageKey, storageKey)).limit(1);
+  return book;
+}
+
+export async function getBookByFicRequestId(db: Database, requestId: string) {
+  const prefix = `books/fichub/${requestId.toLowerCase()}`;
+  const [book] = await db.select().from(books)
+    .where(or(eq(books.storageKey, `${prefix}.epub`), like(books.storageKey, `${prefix}/%`)))
+    .limit(1);
   return book;
 }
 
