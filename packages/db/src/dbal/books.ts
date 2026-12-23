@@ -2,6 +2,15 @@ import type { Database } from '../client.js';
 import { desc, eq, like, or } from 'drizzle-orm';
 import { books } from '../schema.js';
 
+export async function getBookById(db: Database, id: number) {
+  const [book] = await db.select().from(books).where(eq(books.id, id)).limit(1);
+  return book;
+}
+
+export async function deleteBook(db: Database, id: number) {
+  await db.delete(books).where(eq(books.id, id));
+}
+
 export async function createBook(db: Database, book: {
   title: string;
   authors: string[];
