@@ -12,7 +12,7 @@
     "node": ">=26"
   },
   "scripts": {
-    "dev": "pnpm --filter @fic/db --filter @fic/storage build && pnpm --parallel --filter @fic/db --filter @fic/storage --filter @fic/web run dev",
+    "dev": "docker compose up -d valkey && pnpm --filter @fic/db --filter @fic/storage --filter @fic/queue build && pnpm --parallel --filter @fic/db --filter @fic/storage --filter @fic/queue --filter @fic/web --filter @fic/worker run dev",
     "test": "pnpm -r --if-present test",
     "generate": "pnpm --filter @fic/db db:generate",
     "migrate": "pnpm --filter @fic/db db:migrate",

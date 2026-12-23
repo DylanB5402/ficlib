@@ -1,5 +1,5 @@
 import type { Database } from '../client.js';
-import { desc } from 'drizzle-orm';
+import { desc, eq } from 'drizzle-orm';
 import { books } from '../schema.js';
 
 export async function createBook(db: Database, book: {
@@ -10,6 +10,22 @@ export async function createBook(db: Database, book: {
   storageKey: string;
 }) {
   await db.insert(books).values({ ...book, uploadedAt: new Date() });
+}
+
+export async function getBookByStorageKey(db: Database, storageKey: string) {
+  const [book] = await db.select().from(books).where(eq(books.storageKey, storageKey)).limit(1);
+  return book;
+}
+
+export async function createBookIfMissing(db: Database, book: {
+  title: string;
+  authors: string[];
+  description?: string | null;
+  storageKey: string;
+}) {
+  const [created] = await db.insert(books).values({ ...book, uploadedAt: new Date() })
+    .onConflictDoNothing({ target: books.storageKey }).returning();
+  return created ?? await getBookByStorageKey(db, book.storageKey);
 }
 
 export async function listBooks(db: Database, options: { limit: number; offset: number }) {

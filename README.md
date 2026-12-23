@@ -11,11 +11,11 @@ A lightweight epub catalog with OPDS support and fanfiction download via Fichub
   - Hono routes for OPDS and health checks
   - Shared database and object storage access
 - Worker Process
-  - Downloads fanfiction through FicHub and stores EPUBs in S3 (queue integration planned)
+  - Processes FicHub download jobs with BullMQ and stores EPUBs in R2
 
 ## Infrastructure
 
 - Runs in Kubernetes on my k3s cluster
 - Turso for database
 - Cloudflare R2 for epub storage
-
+- Valkey for the BullMQ job queue (non-persistent)
