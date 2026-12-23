@@ -12,11 +12,9 @@
   },
   "dependencies": {
     "@fic/db": "workspace:*",
-    "@fic/storage": "workspace:*",
-    "ws": "^8.18.0"
+    "@fic/storage": "workspace:*"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/ws": "^8.18.2"
+    "@types/node": "^26.6.12"
   }
 }

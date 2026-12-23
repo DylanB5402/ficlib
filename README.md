@@ -11,7 +11,7 @@ A lightweight epub catalog with OPDS support and fanfiction download via Fichub
   - Hono routes for OPDS and health checks
   - Shared database and object storage access
 - Worker Process
-  - Polls database for new download jobs and stores downloaded Epub in S3
+  - Downloads fanfiction through FicHub and stores EPUBs in S3 (queue integration planned)
 
 ## Infrastructure
 
