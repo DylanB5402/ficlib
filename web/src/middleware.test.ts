@@ -6,6 +6,7 @@ vi.mock('astro:actions', () => ({ getActionContext: mocks.getActionContext }));
 vi.mock('astro:middleware', () => ({ defineMiddleware: (handler: unknown) => handler }));
 vi.mock('./lib/server/db', () => ({ db: {} }));
 vi.mock('./lib/server/storage', () => ({ storage: {} }));
+vi.mock('./lib/server/queue', () => ({ ficDownloadQueue: {} }));
 
 import { onRequest } from './middleware';
 
