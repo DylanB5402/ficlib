@@ -5,12 +5,18 @@
   "type": "module",
   "engines": { "node": ">=26" },
   "scripts": {
-    "dev": "node --watch src/index.ts",
+    "dev": "cd .. && node --env-file-if-exists=.env worker/src/index.ts",
     "build": "tsc -p tsconfig.json",
-    "start": "node dist/index.js",
+    "start": "cd .. && node --env-file-if-exists=.env worker/dist/index.js",
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
+  "dependencies": {
+    "@fic/db": "workspace:*",
+    "@fic/storage": "workspace:*",
+    "ws": "^8.18.0"
+  },
   "devDependencies": {
-    "@types/node": "^26.6.12"
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2"
   }
 }
