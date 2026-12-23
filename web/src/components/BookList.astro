@@ -1,5 +1,6 @@
 ---
 import type { books as booksTable } from '@fic/db';
+import { actions } from 'astro:actions';
 
 interface Props {
   books: (typeof booksTable.$inferSelect)[];
@@ -23,10 +24,27 @@ const { books, page, hasNextPage } = Astro.props;
         <time class="text-sm text-base-content/70" datetime={book.uploadedAt.toISOString()}>
           Added {book.uploadedAt.toISOString().slice(0, 10)}
         </time>
+        <button type="button" class="btn btn-ghost btn-sm text-error" aria-label={`Delete ${book.title}`} command="show-modal" commandfor={`delete-book-${book.id}`}>Delete</button>
+        <dialog id={`delete-book-${book.id}`} class="modal" aria-labelledby={`delete-title-${book.id}`}>
+          <div class="modal-box">
+            <h2 id={`delete-title-${book.id}`} class="text-lg font-bold">Delete this book?</h2>
+            <p class="py-4">Delete <strong>{book.title}</strong> and its EPUB from your library?</p>
+            <div class="modal-action">
+              <form method="dialog">
+                <button type="submit" class="btn">Cancel</button>
+              </form>
+              <form method="POST" action={actions.books.delete}>
+                <input type="hidden" name="bookId" value={book.id} />
+                <button type="submit" class="btn btn-error">Delete book</button>
+              </form>
+            </div>
+          </div>
+        </dialog>
       </li>
     ))}
   </ul>
 )}
+
 {(page > 1 || hasNextPage) && (
   <nav class="mt-6 flex items-center gap-4" aria-label="Library pagination">
     {page > 1 && <a class="btn btn-ghost" href={page === 2 ? '/library' : `/library?page=${page - 1}`}>Previous</a>}

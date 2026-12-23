@@ -3,6 +3,12 @@ import '../styles/global.css';
 import Navigation from '../components/Navigation.astro';
 import BookList from '../components/BookList.astro';
 import { listBooks } from '@fic/db';
+import { actions } from 'astro:actions';
+
+const deleteResult = Astro.getActionResult(actions.books.delete);
+if (deleteResult && !deleteResult.error) {
+  return Astro.redirect(`${Astro.url.pathname}${Astro.url.search}`, 303);
+}
 
 const pageSize = 25;
 const pageParam = Astro.url.searchParams.get('page');
@@ -24,6 +30,8 @@ const { books, hasNextPage } = await listBooks(Astro.locals.db, {
     <Navigation />
     <main class="mx-auto max-w-5xl px-6 py-12">
       <h1 class="text-3xl font-bold">Your library</h1>
+      {Astro.url.searchParams.get('queued') === '1' && <p role="status" class="alert alert-success mt-6">Download queued. It will appear in your library when ready.</p>}
+      {deleteResult?.error && <p role="alert" class="alert alert-error mt-6">{deleteResult.error.message}</p>}
       <BookList {books} {page} {hasNextPage} />
     </main>
   </body>

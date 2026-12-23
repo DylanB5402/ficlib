@@ -17,8 +17,8 @@ export async function processFicDownload(data: FicDownloadJob, db: Database, sto
 
   const fic = await downloadFic(data.sourceUrl);
   const title = fic.title?.trim() || 'Untitled';
-  const filename = (title.replace(/[^a-zA-Z0-9 -]/g, '').trim().slice(0, 100) || 'book') + '.epub';
-  const storageKey = `books/fichub/${data.requestId.toLowerCase()}/${filename}`;
+  const filename = title.replace(/[^a-zA-Z0-9 -]/g, '').trim().slice(0, 100) || 'book';
+  const storageKey = `books/fichub/${filename} - ${data.requestId.toLowerCase()}.epub`;
   await storage.upload(storageKey, fic.epub, 'application/epub+zip');
   const book = await createBookIfMissing(db, {
     title,

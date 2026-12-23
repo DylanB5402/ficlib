@@ -6,6 +6,7 @@ import { actions } from 'astro:actions';
 const uploadResult = Astro.getActionResult(actions.books.upload);
 const enqueueResult = Astro.getActionResult(actions.books.enqueue);
 if (uploadResult && !uploadResult.error) return Astro.redirect('/library', 303);
+if (enqueueResult && !enqueueResult.error) return Astro.redirect('/library?queued=1', 303);
 ---
 
 <html lang="en">
@@ -34,7 +35,6 @@ if (uploadResult && !uploadResult.error) return Astro.redirect('/library', 303);
         <h2 id="download-fic-heading" class="text-xl font-semibold">Download a fic</h2>
         <p class="mt-2 text-base-content/70">Enter a fic URL to add it to the download queue.</p>
         {enqueueResult?.error && <p role="alert" class="alert alert-error mt-4">{enqueueResult.error.message}</p>}
-        {enqueueResult && !enqueueResult.error && <p role="status" class="alert alert-success mt-4">Fic added to the download queue.</p>}
         <form method="POST" action={actions.books.enqueue} class="mt-4 flex flex-col gap-4">
           <label class="form-control flex flex-col gap-2">
             <span class="font-medium">Fic URL</span>

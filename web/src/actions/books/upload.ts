@@ -25,8 +25,8 @@ export async function uploadHandler({ epub }: z.infer<typeof uploadInput>, conte
     throw new ActionError({ code: 'BAD_REQUEST', message: 'Unable to read this EPUB file.' });
   }
 
-  const filename = (metadata.title.replace(/[^a-zA-Z0-9 -]/g, '').trim().slice(0, 100) || 'book') + '.epub';
-  const storageKey = `books/${crypto.randomUUID()}/${filename}`;
+  const filename = metadata.title.replace(/[^a-zA-Z0-9 -]/g, '').trim().slice(0, 100) || 'book';
+  const storageKey = `books/${filename} - ${crypto.randomUUID()}.epub`;
   const { storage, db } = context.locals;
   await storage.upload(storageKey, new Uint8Array(contents), 'application/epub+zip');
   try {

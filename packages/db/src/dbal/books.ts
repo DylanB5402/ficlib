@@ -29,7 +29,11 @@ export async function getBookByStorageKey(db: Database, storageKey: string) {
 export async function getBookByFicRequestId(db: Database, requestId: string) {
   const prefix = `books/fichub/${requestId.toLowerCase()}`;
   const [book] = await db.select().from(books)
-    .where(or(eq(books.storageKey, `${prefix}.epub`), like(books.storageKey, `${prefix}/%`)))
+    .where(or(
+      eq(books.storageKey, `${prefix}.epub`),
+      like(books.storageKey, `${prefix}/%`),
+      like(books.storageKey, `books/fichub/% - ${requestId.toLowerCase()}.epub`),
+    ))
     .limit(1);
   return book;
 }

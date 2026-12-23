@@ -1,5 +1,6 @@
 import type { ActionAPIContext } from 'astro:actions';
-import { books, createDb, type Database } from '@fic/db';
+import { books, type Database } from '@fic/db';
+import { createTestDb } from '@fic/db/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uploadHandler } from './upload';
 import { extractEpubMetadata } from '../../lib/server/epub';
@@ -14,8 +15,7 @@ const epub = new File(['epub'], 'story.epub', { type: 'application/epub+zip' });
 
 beforeEach(async () => {
   vi.resetAllMocks();
-  db = createDb({ url: ':memory:' });
-  await db.$client.execute('CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL, authors TEXT NOT NULL, description TEXT, language TEXT, storage_key TEXT NOT NULL UNIQUE)');
+  db = await createTestDb();
   session.get.mockResolvedValue(1);
   vi.mocked(extractEpubMetadata).mockResolvedValue({ title: 'A story', authors: ['Author'], description: null, language: 'en' });
   context = { locals: { db, storage }, session } as unknown as ActionAPIContext;
@@ -30,7 +30,7 @@ describe('uploadHandler', () => {
 
     expect(result).toEqual({ success: true });
     expect(book).toMatchObject({ title: 'A story', authors: ['Author'], language: 'en' });
-    expect(book?.storageKey).toMatch(/^books\/.+\/A story\.epub$/);
+    expect(book?.storageKey).toMatch(/^books\/A story - .+\.epub$/);
     expect(storage.upload).toHaveBeenCalledWith(book?.storageKey, expect.any(Uint8Array), 'application/epub+zip');
   });
 
