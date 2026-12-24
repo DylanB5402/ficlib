@@ -4,11 +4,12 @@ import { createTestDb } from '@fic/db/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { uploadHandler } from './upload';
 import { extractEpubMetadata } from '../../lib/server/epub';
+import { createMockStorage } from '../../test/storage';
 
 vi.mock('../../lib/server/epub', () => ({ extractEpubMetadata: vi.fn() }));
 
 let db: Database;
-const storage = { upload: vi.fn(), delete: vi.fn(), get: vi.fn() };
+const storage = createMockStorage();
 const session = { get: vi.fn() };
 let context: ActionAPIContext;
 const epub = new File(['epub'], 'story.epub', { type: 'application/epub+zip' });

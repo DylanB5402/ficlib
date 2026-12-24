@@ -4,6 +4,7 @@ import { hash } from '@node-rs/argon2';
 import { DOMParser } from 'linkedom';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../app';
+import { createMockStorage } from '../../../test/storage';
 
 describe('GET /opds', () => {
   let db: Database;
@@ -15,7 +16,7 @@ describe('GET /opds', () => {
   afterEach(() => db?.$client.close());
 
   it('returns the navigation feed to authenticated readers', async () => {
-    const response = await createApp(db).request('/opds', {
+    const response = await createApp(db, createMockStorage()).request('/opds', {
       headers: { authorization: `Basic ${Buffer.from('reader:correct').toString('base64')}` },
     });
     expect(response.status).toBe(200);

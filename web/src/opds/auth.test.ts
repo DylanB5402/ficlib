@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import type { Env } from '../hono/factory';
 import { opdsAuth } from './auth';
 import { createApp } from '../hono/app';
+import { createMockStorage } from '../test/storage';
 
 let db: Database;
 let app: Hono<Env>;
@@ -29,7 +30,7 @@ const credentials = (username: string, password: string) =>
 
 describe('OPDS Basic authentication', () => {
   it.each(['/opds', '/opds/catalog'])('protects the mounted OPDS path %s', async (path) => {
-    const response = await createApp(db).request(path);
+    const response = await createApp(db, createMockStorage()).request(path);
     expect(response.status).toBe(401);
     expect(response.headers.get('www-authenticate')).toContain('Basic realm="ficlib"');
   });

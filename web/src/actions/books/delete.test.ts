@@ -3,9 +3,11 @@ import { books, type Database } from '@fic/db';
 import { createTestDb } from '@fic/db/testing';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { deleteHandler } from './delete';
+import { createMockStorage } from '../../test/storage';
 
 let db: Database;
-const removeFile = vi.fn();
+const storage = createMockStorage();
+const removeFile = storage.delete;
 const getSession = vi.fn();
 let context: ActionAPIContext;
 
@@ -14,7 +16,7 @@ beforeEach(async () => {
   db = await createTestDb();
   await db.insert(books).values({ title: 'Story', authors: [], storageKey: 'books/story.epub' });
   getSession.mockResolvedValue(1);
-  context = { locals: { db, storage: { delete: removeFile } }, session: { get: getSession } } as unknown as ActionAPIContext;
+  context = { locals: { db, storage }, session: { get: getSession } } as unknown as ActionAPIContext;
 });
 
 afterEach(() => db.$client.close());

@@ -3,6 +3,7 @@ import type { Database } from '@fic/db';
 import { createTestDb } from '@fic/db/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createApp } from '../../app';
+import { createMockStorage } from '../../../test/storage';
 
 describe('GET /healthz', () => {
   let db: Database;
@@ -11,10 +12,11 @@ describe('GET /healthz', () => {
   afterEach(() => db?.$client.close());
 
   it('returns ok', async () => {
-    const client = testClient(createApp(db));
+    const client = testClient(createApp(db, createMockStorage()));
     const response = await client.healthz.$get();
 
     expect(response.status).toBe(200);
     expect(await response.json()).toEqual({ ok: true });
   });
+
 });
