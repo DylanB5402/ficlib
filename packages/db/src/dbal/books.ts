@@ -1,5 +1,5 @@
 import type { Database } from '../client.js';
-import { desc, eq, like, or } from 'drizzle-orm';
+import { asc, desc, eq, like, or, sql } from 'drizzle-orm';
 import { books } from '../schema.js';
 
 export async function getBookById(db: Database, id: number) {
@@ -49,9 +49,11 @@ export async function createBookIfMissing(db: Database, book: {
   return created ?? await getBookByStorageKey(db, book.storageKey);
 }
 
-export async function listBooks(db: Database, options: { limit: number; offset: number }) {
+export async function listBooks(db: Database, options: { limit: number; offset: number; sort?: 'recent' | 'title' }) {
   const rows = await db.select().from(books)
-    .orderBy(desc(books.uploadedAt), desc(books.id))
+    .orderBy(...(options.sort === 'title'
+      ? [sql`${books.title} COLLATE NOCASE`, asc(books.id)]
+      : [desc(books.uploadedAt), desc(books.id)]))
     .limit(options.limit + 1)
     .offset(options.offset);
 
