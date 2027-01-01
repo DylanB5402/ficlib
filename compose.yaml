@@ -1,6 +1,57 @@
 services:
+  data-init:
+    image: node:26-bookworm-slim
+    user: root
+    command: ["chown", "node:node", "/data"]
+    volumes:
+      - ficlib-data:/data
+
+  web:
+    build:
+      context: .
+      target: web
+    env_file: .env
+    environment:
+      VALKEY_URL: redis://valkey:6379
+    working_dir: /data
+    command: ["node", "/app/web/dist/server/entry.mjs"]
+    volumes:
+      - ficlib-data:/data
+    ports:
+      - "127.0.0.1:4321:4321"
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+      valkey:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      target: worker
+    env_file: .env
+    environment:
+      VALKEY_URL: redis://valkey:6379
+    working_dir: /data
+    command: ["node", "/app/worker/dist/index.js"]
+    volumes:
+      - ficlib-data:/data
+    depends_on:
+      data-init:
+        condition: service_completed_successfully
+      valkey:
+        condition: service_healthy
+
   valkey:
     image: valkey/valkey:8-alpine
     command: ["valkey-server", "--save", "", "--appendonly", "no", "--maxmemory-policy", "noeviction"]
     ports:
       - "127.0.0.1:6379:6379"
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  ficlib-data:

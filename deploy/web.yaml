@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ficlib-web
+  namespace: default
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ficlib-web
+  template:
+    metadata:
+      labels:
+        app: ficlib-web
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/dylanb5402/ficlib-web:unreleased
+          ports:
+            - name: http
+              containerPort: 4321
+          envFrom:
+            - secretRef:
+                name: ficlib-secrets
+          env:
+            - name: VALKEY_URL
+              value: redis://ficlib-valkey:6379
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+          livenessProbe:
+            tcpSocket:
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ficlib-web
+  namespace: default
+spec:
+  selector:
+    app: ficlib-web
+  ports:
+    - name: http
+      port: 4321
+      targetPort: http

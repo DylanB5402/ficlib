@@ -13,6 +13,7 @@
   },
   "scripts": {
     "dev": "docker compose up -d valkey && pnpm --filter @fic/db --filter @fic/storage --filter @fic/queue build && pnpm --parallel --filter @fic/db --filter @fic/storage --filter @fic/queue --filter @fic/web --filter @fic/worker run dev",
+    "dev:docker": "docker compose up --build",
     "test": "pnpm -r --if-present test",
     "generate": "pnpm --filter @fic/db db:generate",
     "migrate": "pnpm --filter @fic/db db:migrate",

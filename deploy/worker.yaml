@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ficlib-worker
+  namespace: default
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: ficlib-worker
+  template:
+    metadata:
+      labels:
+        app: ficlib-worker
+    spec:
+      terminationGracePeriodSeconds: 60
+      containers:
+        - name: worker
+          image: ghcr.io/dylanb5402/ficlib-worker:unreleased
+          envFrom:
+            - secretRef:
+                name: ficlib-secrets
+          env:
+            - name: VALKEY_URL
+              value: redis://ficlib-valkey:6379
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi

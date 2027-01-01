@@ -11,5 +11,7 @@ export default defineConfig({
   }),
   vite: {
     plugins: [tailwindcss()],
+    // Keep libsql's native binding resolution in the workspace package.
+    ssr: { external: ['@fic/db'] },
   },
 });
