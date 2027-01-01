@@ -1,4 +1,4 @@
-name: CI
+name: CI and publish
 
 on:
   pull_request:
@@ -32,3 +32,37 @@ jobs:
         run: pnpm --filter @fic/worker build
       - name: Render deployment manifests
         run: kubectl kustomize deploy > /dev/null
+
+  web-image:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: DylanB5402/pipelines/.github/workflows/build-image.yml@223b3e19064396e0a6527aaae50334fa3c09ca57
+    permissions:
+      contents: read
+      packages: write
+    with:
+      image: ghcr.io/dylanb5402/ficlib-web
+      target: web
+
+  worker-image:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    uses: DylanB5402/pipelines/.github/workflows/build-image.yml@223b3e19064396e0a6527aaae50334fa3c09ca57
+    permissions:
+      contents: read
+      packages: write
+    with:
+      image: ghcr.io/dylanb5402/ficlib-worker
+      target: worker
+
+  publish-manifests:
+    needs: [web-image, worker-image]
+    uses: DylanB5402/pipelines/.github/workflows/publish-oci.yml@223b3e19064396e0a6527aaae50334fa3c09ca57
+    permissions:
+      contents: read
+      packages: write
+    with:
+      artifact: ghcr.io/dylanb5402/ficlib-deploy
+      images: |
+        ghcr.io/dylanb5402/ficlib-web=ghcr.io/dylanb5402/ficlib-web@${{ needs.web-image.outputs.digest }}
+        ghcr.io/dylanb5402/ficlib-worker=ghcr.io/dylanb5402/ficlib-worker@${{ needs.worker-image.outputs.digest }}
