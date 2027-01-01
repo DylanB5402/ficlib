@@ -18,7 +18,7 @@ spec:
       containers:
         - name: valkey
           image: valkey/valkey:8-alpine
-          args: ["--save", "", "--appendonly", "no", "--maxmemory-policy", "noeviction"]
+          args: ["--save", "", "--appendonly", "no", "--maxmemory", "192mb", "--maxmemory-policy", "noeviction"]
           ports:
             - name: redis
               containerPort: 6379

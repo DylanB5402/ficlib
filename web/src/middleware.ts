@@ -17,7 +17,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
     setActionResult(action.name, serializeActionResult(result));
   }
 
-  if (context.routePattern === '/' ||
+  if (context.routePattern === '/' || context.routePattern === '/healthz' ||
       (context.routePattern === '/_actions/[...path]' && context.url.pathname === '/_actions/auth.login')) {
     return next();
   }

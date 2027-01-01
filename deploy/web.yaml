@@ -6,7 +6,10 @@ metadata:
 spec:
   replicas: 1
   strategy:
-    type: Recreate
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   selector:
     matchLabels:
       app: ficlib-web
@@ -15,6 +18,30 @@ spec:
       labels:
         app: ficlib-web
     spec:
+      initContainers:
+        - name: migrate
+          image: ghcr.io/dylanb5402/ficlib-web:unreleased
+          workingDir: /app
+          command: ["sh", "packages/db/node_modules/.bin/drizzle-kit"]
+          args: ["migrate", "--config", "packages/db/drizzle.config.ts"]
+          env:
+            - name: TURSO_DATABASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: ficlib-secrets
+                  key: TURSO_DATABASE_URL
+            - name: TURSO_AUTH_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: ficlib-secrets
+                  key: TURSO_AUTH_TOKEN
+                  optional: true
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
       containers:
         - name: web
           image: ghcr.io/dylanb5402/ficlib-web:unreleased
@@ -28,11 +55,13 @@ spec:
             - name: VALKEY_URL
               value: redis://ficlib-valkey:6379
           readinessProbe:
-            tcpSocket:
+            httpGet:
+              path: /healthz
               port: http
             periodSeconds: 10
           livenessProbe:
-            tcpSocket:
+            httpGet:
+              path: /healthz
               port: http
             initialDelaySeconds: 15
             periodSeconds: 20
