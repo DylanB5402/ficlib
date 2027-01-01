@@ -1,0 +1,15 @@
+.git
+.github
+.agents
+.codex
+.aws
+**/node_modules
+**/dist
+**/.astro
+**/coverage
+.env
+.env.*
+*.db
+*.db-*
+*.db.*
+*.log
