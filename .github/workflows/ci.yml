@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Build shared packages
+        run: pnpm --filter @fic/db --filter @fic/queue --filter @fic/storage build
+      - name: Type check
+        run: pnpm -r --if-present run typecheck
+      - name: Test
+        run: pnpm test
+      - name: Build web
+        run: pnpm --filter @fic/web exec astro build
+      - name: Build worker
+        run: pnpm --filter @fic/worker build
+      - name: Render deployment manifests
+        run: kubectl kustomize deploy > /dev/null
